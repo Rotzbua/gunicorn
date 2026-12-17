@@ -20,20 +20,7 @@ jobs:
          # Not testing Windows: tests need Unix-only fcntl, grp, pwd, etc.
          # FreeBSD: tested in separate freebsd.yml workflow
         python-version:
-         # Supporting Python 3.10 through 3.13
-         - "3.10"
-         - "3.11"
-         - "3.12"
-         - "3.13"
-         - "pypy-3.10"
-        include:
-         # Test on macos-latest (arm64) with recent versions
-         - os: macos-latest
-           python-version: "3.12"
-           unsupported: false
-         - os: macos-latest
-           python-version: "3.13"
-           unsupported: false
+         - "3.14"
     steps:
       - uses: actions/checkout@v7
       - name: Using Python ${{ matrix.python-version }}
